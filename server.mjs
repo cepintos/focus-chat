@@ -101,7 +101,7 @@ const transcript = (messages) =>
 
 const WIDGET_BLOCK = /```widget\n[\s\S]*?\n```/g;
 const WIDGET_RULES = [
-  'When a diagram, chart or small interactive model would make the explanation clearer, include one as a fenced block:',
+  'Use a widget only when requested or when a visual clearly helps. For interactive charts, redraw on input. Format:',
   'a line with ```widget, then one self-contained HTML fragment (inline <style>, inline <svg>, vanilla <script>), then a',
   'line with ```. No external files, libraries, fonts or network. Light background, dark text, at most 720px wide.',
   'Label it in the user\'s language. Use sliders or inputs when exploring a value helps. Keep the prose outside the block.',
