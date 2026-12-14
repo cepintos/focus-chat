@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus Chat</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script defer src="/vendor/katex/katex.min.js"></script>
+<script defer src="/render.js"></script>
+<script defer src="/app.js"></script>
+</head>
+<body>
+<nav id="sidebar">
+  <div class="brand"><span class="logo"></span>Focus Chat<button id="collapse" data-icon="panel" title="Hide sidebar"></button></div>
+  <button class="primary" id="newConv" data-icon="plus">New chat</button>
+  <div class="tabs"><button id="chatsTab">Chats</button><button id="outlineTab">Outline</button></div>
+  <div id="navigation"></div>
+  <div class="files">
+    <button id="import" data-icon="up">Import from ChatGPT</button>
+    <input type="file" id="importFile" accept=".html,text/html" hidden>
+    <button id="export" data-icon="down">Export Markdown</button>
+  </div>
+</nav>
+<main>
+  <section id="chat">
+    <header><button id="expand" data-icon="panel" title="Show sidebar"></button><strong id="title"></strong>
+      <div class="tabs"><button id="modeChat" data-icon="chat">Chat</button><button id="modeQuestion" data-icon="ask">Ask</button></div>
+    </header>
+    <div id="messages"></div>
+    <section id="welcome">
+      <div class="illustration" aria-hidden="true"><div class="paper"><i></i><i></i><i></i><i></i><i></i></div><span data-icon="chat"></span></div>
+      <h1>What would you like to explore?</h1>
+      <p>Select a passage in any answer to ask a follow-up or refine it in place.</p>
+    </section>
+    <div id="compose">
+      <div class="box">
+        <textarea id="input" rows="2" placeholder="Ask anything…" aria-label="Message"></textarea>
+        <div class="row tools">
+          <select aria-label="Agent" title="Agent" id="agentSel"></select>
+          <select aria-label="Model" title="Model" id="modelSel"></select>
+          <select aria-label="Reasoning effort" title="Reasoning effort" id="effortSel"></select>
+          <button id="send" class="primary" title="Send message" data-icon="send"></button>
+        </div>
+      </div>
+      <div id="chatStatus" role="status"></div>
+    </div>
+  </section>
+  <aside id="side" hidden>
+    <header><strong id="sideTitle"></strong><button id="closeSide" data-icon="close" title="Return to chat"></button></header>
+    <div id="quote"></div>
+    <div id="thread"></div>
+    <div id="actions">
+      <div class="box">
+        <textarea id="qInput" rows="2" placeholder="Ask about this passage…" aria-label="Question or revision note"></textarea>
+        <div class="row"><button id="pause" data-icon="pause">Pause</button><button class="primary" id="ask">Ask</button></div>
+      </div>
+      <div class="row edit"><select id="mode" aria-label="Edit type"><option value="rewrite">Rewrite</option><option value="expand">Expand</option><option value="footnote">Footnote</option></select><button id="propose" data-icon="pen">Propose edit</button></div>
+      <div class="row"><button id="resolve" data-icon="check">Resolve</button><button id="discard">Discard</button></div>
+    </div>
+  </aside>
+</main>
+<div id="selectionMenu" hidden><button id="floating" class="primary" data-icon="ask">Ask about this</button><button id="markPassage" data-icon="bookmark" title="Bookmark passage"></button></div>
+<div id="saveError" role="alert" hidden><span></span><button id="retry">Retry</button><button id="backup">Download backup</button></div>
+</body>
+</html>
