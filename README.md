@@ -2,7 +2,7 @@
 
 <p align="center"><strong>Ask in the margins. Keep the answer worth rereading.</strong></p>
 <p align="center">A local chat app for Codex, Claude Code and custom command-line agents.</p>
-<p align="center"><a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#from-question-to-edit">How it works</a> &nbsp;·&nbsp; <a href="#your-data">Your data</a></p>
+<p align="center"><a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#from-question-to-edit">How it works</a> &nbsp;·&nbsp; <a href="#interactive-charts">Interactive charts</a> &nbsp;·&nbsp; <a href="#version-history">Version history</a> &nbsp;·&nbsp; <a href="#your-data">Your data</a></p>
 
 ![A sentence about the Moon highlighted in the main chat, with a follow-up about orbital motion in the margin](assets/ask.png)
 
@@ -32,7 +32,34 @@ Edit the wording yourself, ask for another pass, or reject the suggestion. The o
 </tr>
 </table>
 
-**Already have a conversation?** Import a ChatGPT HTML file, bookmark passages as you read, and export your revised chat as Markdown. Math renders locally with [KaTeX](vendor/katex/LICENSE).
+## Interactive charts
+
+Ask in **Chat** or in the margin with **Ask**. Try this in a new conversation.
+
+> Plot the time it takes a satellite to orbit Earth. Add a slider for the radius of a circular orbit and update the period in hours as I drag it.
+
+![A slider moves from two to eight Earth radii. The point moves along the curve as the orbital period rises from 4 to 31.8 hours.](assets/orbit.gif)
+
+This recording shows a sample widget running in Focus Chat. In the app you can drag the slider yourself. The exact chart depends on your agent.
+
+<details>
+<summary><strong>How agents return interactive widgets</strong></summary>
+
+Focus Chat sends [widget instructions](server.mjs#L103-L108) to the CLI on stdin with each Chat and Ask prompt. Plain text is fine. For an interactive answer, return a fenced `widget` block containing self-contained HTML, inline CSS, SVG and vanilla JavaScript. Keep the explanation outside the block.
+
+The [renderer](render.js#L4-L14) runs each widget in a sandboxed iframe. Draw the initial state, then update the chart and its labels on input. Use the reader’s language and avoid external assets, libraries and network calls.
+
+</details>
+
+## Version history
+
+Click the version number above an edited answer. Compare the wording, revisit the discussion behind the edit, or **Restore as new version** to bring an earlier answer back without losing later work.
+
+![The outline links to headings and a discussion. Version history shows the original and revised wording with a restore button.](assets/history.png)
+
+- **Find your place.** Jump to a heading, bookmark or paused discussion from the Outline.
+- **Bring a chat along.** Import ChatGPT HTML. Focus Chat asks your agent to convert supported widgets and renders math locally with [KaTeX](vendor/katex/LICENSE).
+- **Take your notes with you.** Markdown exports include the revised conversation, side discussions and edit history. Widgets travel as code.
 
 ## Quick start
 
