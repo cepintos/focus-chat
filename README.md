@@ -92,3 +92,7 @@ Set these environment variables before starting the server.
 Focus Chat listens on loopback and saves chats as plain text in `data/conversations.json`. Git ignores that directory. Back it up before moving the app.
 
 Your agent receives conversation context and may send it to its provider. HTML imports can also send embedded widgets to the agent for conversion.
+
+## License
+
+Focus Chat is released under the [MIT License](LICENSE). Bundled KaTeX files retain their [own license](vendor/katex/LICENSE).
